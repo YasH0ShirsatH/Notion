@@ -29,7 +29,7 @@
                 @forelse ($tasks as $task)
                     <article class="task-item">
                         <div class="task-header">
-                            <h3 class="task-title">Task  {{ $task->id }} -> " {{ $task->title }} "</h3>
+                            <h3 class="task-title" id="task-title">Task  {{ $task->id }} -> " {{ $task->title }} "</h3>
                             @if ($task->status == 1)
                                 <span class="status completed">✓</span>
                             @elseif($task->status == 0)
@@ -43,7 +43,7 @@
 
 
                         
-                        <p class="task-description"><b><span style="color:#3b82f6;font-style:italic;">Description</span></b> -> {{ $task->description }}</p>
+                        <p class="task-description" id="task-description"><b><span style="color:#3b82f6;font-style:italic;">Description</span></b> -> {{ $task->description }}</p>
                         
                         <div class="task-details">
                             <div class="task-info">
@@ -60,8 +60,11 @@
                                     @method('DELETE')
                                     <button type="submit" class=" btn-delete">Delete</button>
                                 </form>
+                                
                             </div>
+                            
                         </div>
+                        <button  class=" btn-edit decision" id="decision">Complete</button>
                     </article>
                 @empty
                     <div class="empty-state">
@@ -75,4 +78,7 @@
         </main>
     </div>
 </body>
+
+<script src="{{ asset('js/custom.js')  }}"></script>
+
 </html>
